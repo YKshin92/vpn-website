@@ -4,7 +4,7 @@
 // - a result is recorded only when a check was actually made (date, how, what it showed); otherwise "확인 필요"
 // - an outside checker from Chinese network locations is not a local test with a phone; the method says which
 export const chinaWebTargets=[
- {id:'home',label:'홈페이지 (운영)',url:'https://www.ieumvpn.link/',note:'12월 1일 공개 예정 · 운영 도메인 확정 전 예정 주소'},
+ {id:'home',label:'홈페이지 (운영)',url:'https://ieumvpn.net/',note:'운영 홈페이지 주소 (오픈 전에는 잠겨 있음)'},
  {id:'test-site',label:'시험 사이트',url:'https://test.ieumvpn.link/',note:'사이트 잠금이 있어 401이 정상'},
  {id:'ios-kr',label:'iPhone·iPad · App Store (한국)',url:'https://apps.apple.com/kr/app/outline-app/id1356177741',note:'중국 지역 App Store에는 VPN 앱이 없어 한국 Apple ID로 설치'},
  {id:'mac-kr',label:'Mac · App Store (한국)',url:'https://apps.apple.com/kr/app/outline-app/id1356178125',note:'중국 지역 App Store에는 VPN 앱이 없어 한국 Apple ID로 설치'},
@@ -55,12 +55,12 @@ export const chinaCheckTools=[
   checks:'중국 5곳(베이징·선전·내몽골·헤이룽장·윈난) DNS가 돌려주는 IP가 원래 IP와 같은지 (DNS 오염)',use:'VPN 서버 주소, 홈페이지 도메인',
   how:'도메인만 입력 · 5곳 모두 OK면 정상, FAIL이면 중국 DNS가 엉뚱한 IP를 주는 것',
   limit:'DNS만 봐요 · 주소가 맞게 풀려도 IP나 포트가 막힐 수 있어요',
-  quick:[['vpn1 주소',viewdns('vpn1.ieumvpn.link')],['vpn2 주소',viewdns('vpn2.ieumvpn.link')],['홈페이지',viewdns('www.ieumvpn.link')],['시험 사이트',viewdns('test.ieumvpn.link')]]},
+  quick:[['vpn1 주소',viewdns('vpn1.ieumvpn.link')],['vpn2 주소',viewdns('vpn2.ieumvpn.link')],['홈페이지',viewdns('ieumvpn.net')],['시험 사이트',viewdns('test.ieumvpn.link')]]},
  {id:'experte',name:'EXPERTE · Internet Censorship Check',url:'https://www.experte.com/internet-censorship/china',
   checks:'상하이·베이징·선전에서 웹 주소가 열리는지, 홍콩·독일·미국을 대조 지역으로 함께 확인',use:'홈페이지, 앱 내려받기 주소',
   how:'웹 주소 입력 후 Start Test · 중국만 막히고 대조 지역이 열리면 중국 차단, 대조 지역도 안 열리면 사이트 문제',
   limit:'웹 주소용이라 VPN 접속 포트는 확인할 수 없어요',
-  quick:[['홈페이지',experte('https://www.ieumvpn.link/')],['시험 사이트',experte('https://test.ieumvpn.link/')],['Android APK',experte('https://s3.amazonaws.com/outline-releases/client/android/stable/Outline-Client.apk')],['App Store',experte('https://apps.apple.com/kr/app/outline-app/id1356177741')]]},
+  quick:[['홈페이지',experte('https://ieumvpn.net/')],['시험 사이트',experte('https://test.ieumvpn.link/')],['Android APK',experte('https://s3.amazonaws.com/outline-releases/client/android/stable/Outline-Client.apk')],['App Store',experte('https://apps.apple.com/kr/app/outline-app/id1356177741')]]},
  {id:'vpnmentor',name:'vpnMentor · 중국 방화벽 테스트',url:'https://ko.vpnmentor.com/tools/%EC%A4%91%EA%B5%AD%EC%9D%98-%EB%A7%8C%EB%A6%AC%EC%9E%A5%EC%84%B1-%EB%B0%A9%ED%99%94%EB%B2%BD-%ED%85%8C%EC%8A%A4%ED%8A%B8/',
   checks:'중국 5곳에서 웹 주소에 접근할 수 있는지 (주소의 도메인 기준)',use:'홈페이지 (참고용)',
   how:'웹 주소 입력 후 테스트',

@@ -64,7 +64,7 @@ $('signup-edit').onclick=()=>{showStage(2);update();username.focus();};
 // 추천 코드 (2026-11-08): a shared link (?ref=CODE) fills it in.
 {const ref=new URLSearchParams(location.search).get('ref');if(ref&&referral)referral.value=ref.trim().toUpperCase().slice(0,12);}
 const selectedPlan=new URLSearchParams(location.search).get('plan');
-if(['trial','30','90','180'].includes(selectedPlan)){$('signup-login').href='./account?plan='+encodeURIComponent(selectedPlan);
+if(['trial','30','90','180','365'].includes(selectedPlan)){$('signup-login').href='./account?plan='+encodeURIComponent(selectedPlan);
  // The pass chosen on the home page stays in view while signing up (2026-11-06 3차, review item 7); since 2026-11-07
  // the same summary card as on sign-in (pass, discount, won·yuan prices, data, a link to change it).
  const band=planSummary(document,selectedPlan,{note:'가입하고 이메일 인증을 마치면 바로 신청 화면으로 이어져요'});band.className+=' signup-plan';$('signup-connection').before(band);

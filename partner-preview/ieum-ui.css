@@ -1065,3 +1065,9 @@ header:not([data-auth]) #account,header:not([data-auth]) #signup-entry{visibilit
  .order-copy{min-width:52px}
  .ieum-business-links>a{display:inline-flex;align-items:center;min-height:36px}
 }
+/* 1년권 추가 (2026-12-02): 요금 카드 4장 — PC는 한 줄, 중간 폭은 2×2, 휴대폰은 한 줄에 하나 */
+.ieum-home .plan-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.ieum-home .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.ieum-home .plan-grid{grid-template-columns:1fr}}
+/* 1년권 추가: 신청 화면의 이용권 4개는 PC에서 2×2로(3+1로 남지 않게), 휴대폰은 그대로 한 줄에 하나 */
+@media (min-width:641px){.order-options:has(> .order-option:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}

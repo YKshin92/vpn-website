@@ -9,7 +9,8 @@ export const planInfo=Object.freeze({
  trial:{name:'무료 1일 체험',amount:'무료',meta:'24시간 · 데이터 5GB'},
  30:{name:'30일 이용권',meta:'매달 데이터 100GB'},
  90:{name:'90일 이용권',badge:'10% 할인',meta:'매달 데이터 100GB'},
- 180:{name:'180일 이용권',badge:'20% 할인',meta:'매달 데이터 100GB'}
+ 180:{name:'180일 이용권',badge:'20% 할인',meta:'매달 데이터 100GB'},
+ 365:{name:'1년 이용권',badge:'25% 할인',meta:'365일 · 매달 데이터 100GB'}
 });
 export const planAmount=plan=>plan==='trial'?planInfo.trial.amount:formatBoth(prices.plans[plan],'ko');
 // The summary card; null for an unknown pass.

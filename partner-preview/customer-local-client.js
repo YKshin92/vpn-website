@@ -26,7 +26,7 @@ let panelNote=null;const notice=value=>{if(panelNote){panelNote.textContent=valu
 let supportInbox,supportNotice,paymentHistory,verifiedWallet,verifiedOrder,customerKey;let state;try{state=await api('session');csrf=state.csrf;}catch{notice('서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');}
 // 메일 발송 (2026-11-10): 'live-email' sends codes to any address; 'private-email-test' was the one-address trial.
 const liveMail=state?.mode==='live-email',realMail=liveMail||state?.mode==='private-email-test';
-const chosen=new URLSearchParams(location.search).get('plan');const plan=['trial','30','90','180'].includes(chosen)?chosen:null;
+const chosen=new URLSearchParams(location.search).get('plan');const plan=['trial','30','90','180','365'].includes(chosen)?chosen:null;
 // A session that ends while the page is open (2026-11-06 3차, review item 22): say so at the top and link back to
 // sign in, instead of reloading and wiping what was on screen.
 let authLostShown=false;
@@ -56,7 +56,7 @@ if($('signup-form')){
   const docs=value?.documents;if(!docs)return;
   for(const key of ['terms','privacy','profile','notice']){const tpl=$('policy-'+key),doc=docs[key];if(!tpl||typeof doc?.content!=='string')continue;const {title,section}=renderPolicy(document,doc.content);tpl.content.replaceChildren(section);if(title)tpl.dataset.title=title;}
   const starts=effectiveDate(docs.terms?.content);if($('policy-version')){const v=$('policy-version'),label=document.createElement('span');label.textContent='시행일';v.replaceChildren?.(...(starts?[label,' '+starts.dotted]:[]));}
-  const draft=document.querySelector?.('.policy-draft');if(draft)draft.textContent='검토 중인 초안이에요 · 동의하면 이 문서가 가입 기록에 함께 저장돼요';
+  const draft=document.querySelector?.('.policy-draft');if(draft){draft.hidden=value?.draft===false;draft.textContent='검토 중인 초안이에요 · 동의하면 이 문서가 가입 기록에 함께 저장돼요';}
   const banner=document.querySelector?.('.draft-banner');if(banner)banner.hidden=true;
   const foot=document.querySelector?.('.footnote');if(foot)foot.textContent='동의한 문서와 시각은 가입 기록에 저장돼요';
  }
