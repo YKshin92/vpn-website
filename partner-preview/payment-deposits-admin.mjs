@@ -1,15 +1,15 @@
 import {formatMoney} from './customer-money.mjs';
 // 결제·이용권 → 입금 확인 · 받는 계좌·QR (2026-11-24, 담당자 입금 확인 결제, draft 075).
 // - 입금 확인: orders waiting for a deposit, the ones whose customer pressed '입금했어요' first. A staff member checks the
-//   bank / WeChat / Alipay record (amount and the 4-digit order number in the depositor name or note) and confirms; the
+//   bank / WeChat record (amount and the 4-digit order number in the depositor name or note) and confirms; the
 //   pass and key follow at once and the customer's 1:1 thread gets the confirmation. Two steps, no browser dialog.
 // - 받는 계좌·QR: what the customer's order screen shows for each method; only methods switched on can be chosen.
 const methodName={bank_transfer:'계좌이체',wechat_pay:'위챗페이',alipay:'알리페이',kakao_pay:'카카오페이'};
-// What the customer gave with '입금했어요': the depositor name (bank) or the WeChat / Alipay ID they paid with.
+// What the customer gave with '입금했어요': the depositor name (bank) or the order number in the WeChat note.
 const payerLabel=m=>m==='wechat_pay'?'위챗 아이디':m==='alipay'?'알리페이 아이디':'입금자명';
 const when=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});};
 const errors={'payment-order-not-found':'신청을 찾지 못했어요 · 목록을 새로 확인해 주세요','order-outdated':'고객의 이용권 상태가 바뀌어 이 신청은 그대로 반영할 수 없어요 · 고객 화면에서 기간 조정이나 환불로 처리해 주세요','payment-verification-failed':'반영을 시작하지 못했어요 · 잠시 후 다시 눌러 주세요',
- 'receiving-incomplete':'켜려면 필요한 칸을 모두 채워 주세요 (계좌이체: 은행·계좌번호·예금주 / 위챗·알리: QR 이미지)','receiving-account-number':'계좌번호는 숫자와 - 만 써 주세요','receiving-qr-image':'QR 이미지를 읽지 못했어요 · PNG·JPG 파일로 다시 올려 주세요','manual-payment-unavailable':'입금 확인 기능이 아직 서버에 준비되지 않았어요','csrf-required':'페이지를 새로 고친 뒤 다시 시도해 주세요'};
+ 'receiving-incomplete':'켜려면 필요한 칸을 모두 채워 주세요 (계좌이체: 은행·계좌번호·예금주 / 위챗페이: QR 이미지)','receiving-account-number':'계좌번호는 숫자와 - 만 써 주세요','receiving-qr-image':'QR 이미지를 읽지 못했어요 · PNG·JPG 파일로 다시 올려 주세요','manual-payment-unavailable':'입금 확인 기능이 아직 서버에 준비되지 않았어요','csrf-required':'페이지를 새로 고친 뒤 다시 시도해 주세요'};
 const errorText=e=>errors[e?.reason]??'처리하지 못했어요 · 잠시 후 다시 시도해 주세요';
 export function mountPaymentDeposits({depositsRoot,receivingRoot,load,confirm,loadReceiving,saveReceiving,onSelectCustomer=()=>{},onAuthLoss=()=>{}}){
  const doc=depositsRoot.ownerDocument;let stopped=false,visible=true,data=null,failed=false,asking=null,busy=null,note=null,accounts=null,receivingFailed=false,drafts={},saved={},receivingBusy=null;
@@ -19,7 +19,7 @@ export function mountPaymentDeposits({depositsRoot,receivingRoot,load,confirm,lo
  function who(x){const c=x.customer;return c?[c.nickname??c.loginId??'고객',c.loginId&&c.nickname?c.loginId:null,c.email].filter(Boolean).join(' · '):'고객 '+String(x.customerId).slice(0,8);}
  function drawDeposits(){
   if(stopped)return;depositsRoot.hidden=!visible;depositsRoot.replaceChildren();const head=make('div',undefined,'dp-head',depositsRoot),title=make('div',undefined,undefined,head);make('h2','입금 확인',undefined,title);
-  make('p',"고객이 '입금했어요'를 누른 신청이 위에 있어요. 통장 내역은 금액과 입금자명(주문 번호), 위챗·알리 내역은 금액과 고객이 적은 아이디(메모가 있으면 주문 번호)로 확인한 뒤 입금 확인을 눌러 주세요. 이용권 반영과 키 발급이 바로 진행되고, 고객의 1:1 문의에 확인 답변이 남아요.",'dp-intro',title);
+  make('p',"고객이 '입금했어요'를 누른 신청이 위에 있어요. 통장 내역은 금액과 입금자명(주문 번호), 위챗페이 내역은 금액과 고객이 적은 아이디(메모가 있으면 주문 번호)로 확인한 뒤 입금 확인을 눌러 주세요. 이용권 반영과 키 발급이 바로 진행되고, 고객의 1:1 문의에 확인 답변이 남아요.",'dp-intro',title);
   button('새로 확인','button secondary dp-refresh',head,()=>void refresh());
   if(note){const n=make('p',note.text,'dp-note',depositsRoot);n.setAttribute('role',note.kind==='error'?'alert':'status');n.setAttribute('data-kind',note.kind);}
   if(!data){make('p',failed?'입금 대기 목록을 불러오지 못했어요':'입금 대기 목록을 불러오고 있어요','dp-empty',depositsRoot);return;}
@@ -62,7 +62,7 @@ export function mountPaymentDeposits({depositsRoot,receivingRoot,load,confirm,lo
   make('p','고객의 결제 안내 화면에만 나와요 (1:1 문의로는 계좌를 보내지 않아요). 켜 둔 결제 수단만 고객이 고를 수 있어요.','dp-intro',receivingRoot);
   if(!accounts){make('p',receivingFailed?'받는 계좌를 불러오지 못했어요':'받는 계좌를 불러오고 있어요','dp-empty',receivingRoot);return;}
   const grid=make('div',undefined,'dp-accounts',receivingRoot);
-  for(const m of ['bank_transfer','wechat_pay','alipay']){
+  for(const m of ['bank_transfer','wechat_pay']){
    const d=draft(m),a=accounts.find(x=>x.method===m)??{},card=make('form',undefined,'dp-account',grid);card.setAttribute('data-enabled',String(!!a.enabled));card.onsubmit=e=>{e.preventDefault();void save(m);};
    const top=make('div',undefined,'dp-account-top',card);make('strong',methodName[m],undefined,top);make('span',a.enabled?'고객에게 보이는 중':'꺼짐','dp-chip',top).setAttribute('data-kind',a.enabled?'notice':'none');
    const on=make('label',undefined,'dp-toggle',card),box=make('input',undefined,undefined,on);box.type='checkbox';box.checked=d.enabled;box.onchange=()=>{d.enabled=box.checked;};make('span','고객에게 이 결제 수단 보이기',undefined,on);
@@ -70,7 +70,7 @@ export function mountPaymentDeposits({depositsRoot,receivingRoot,load,confirm,lo
    else{const l=make('div',undefined,'dp-field dp-qr',card);make('span','QR 이미지',undefined,l);if(d.qrImage){const img=make('img',undefined,undefined,l);img.src=d.qrImage;img.alt=methodName[m]+' QR';img.width=140;img.height=140;}
     const pick=make('label',undefined,'button secondary dp-file',l);make('span',d.qrImage?'이미지 바꾸기':'이미지 올리기',undefined,pick);const f=make('input',undefined,undefined,pick);f.type='file';f.accept='image/png,image/jpeg,image/webp';
     f.onchange=()=>{const file=f.files?.[0];if(!file)return;if(file.size>500*1024){saved[m]={kind:'error',text:'500KB보다 작은 이미지로 올려 주세요'};drawReceiving();return;}const r=new FileReader();r.onload=()=>{d.qrImage=String(r.result);saved[m]=null;drawReceiving();};r.readAsDataURL(file);};
-    make('small','PNG·JPG·WebP, 500KB까지 · 위챗·알리 앱의 받기(收款) QR을 그대로 저장해 올려 주세요',undefined,l);}
+    make('small','PNG·JPG·WebP, 500KB까지 · 위챗 앱의 받기(收款) QR을 그대로 저장해 올려 주세요',undefined,l);}
    const n=make('label',undefined,'dp-field',card);make('span','안내 한 줄 (선택)',undefined,n);const ni=make('input',undefined,undefined,n);ni.type='text';ni.maxLength=200;ni.placeholder='예: 입금 후 꼭 입금했어요를 눌러 주세요';ni.value=d.note;ni.oninput=()=>{d.note=String(ni.value??'');};
    if(a.updatedAt)make('p','마지막 저장 '+when(a.updatedAt)+' · '+(a.updatedBy??''),'dp-saved-at',card);
    if(saved[m]){const s=make('p',saved[m].text,'dp-note',card);s.setAttribute('data-kind',saved[m].kind);s.setAttribute('role',saved[m].kind==='error'?'alert':'status');}

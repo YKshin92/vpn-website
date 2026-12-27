@@ -88,7 +88,7 @@ export function mountPassEnd({root,enabled=false,load,submit,hold=null,convert=n
   const account=['suspended','closing','closed'].includes(data.account?.state)?data.account.state:null;
   if(account){const p=node('p',accountNotice[account],'pe-blocked pe-account',root);p.setAttribute('data-state',account);}
   // Refund.
-  const refund=card('환불','단순 변심은 환불하지 않아요 (환불정책) · 회사 사정이나 법령에 따른 경우만 환불해요 · 여기서는 환불을 기록하고, 돈은 담당자가 직접 돌려드려요 (계좌이체는 고객이 알려 준 본인 계좌로, 위챗페이·알리페이는 결제한 계정으로 · 3영업일 안)','pe-refund');
+  const refund=card('환불','단순 변심은 환불하지 않아요 (환불정책) · 회사 사정이나 법령에 따른 경우만 환불해요 · 여기서는 환불을 기록하고, 돈은 담당자가 직접 돌려드려요 (계좌이체는 고객이 알려 준 본인 계좌로, 위챗페이는 결제한 계정으로 · 3영업일 안)','pe-refund');
   const plans=data.orders.filter(o=>o.purpose!=='monthly_topup'),topups=data.orders.filter(o=>o.purpose==='monthly_topup'&&o.refundableMinor>0&&o.refundedMinor===0);
   const alone=[...plans.filter(o=>o.refundableMinor>0&&o.shortenable),...topups];
   let parts=data.active?refundParts(data.orders,data.remainingDays):[];if(data.refundAll===false)parts=parts.slice(0,1);

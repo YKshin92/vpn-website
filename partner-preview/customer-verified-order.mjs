@@ -42,10 +42,10 @@ for(const [k,v] of Object.entries({
 // Won and yuan (2026-11-07): the price shown big is in the currency the chosen payment method charges, the other
 // currency sits under it; the line under the methods says which method pays in which currency.
 for(const [k,v] of Object.entries({
- ko:{currencyNote:'위챗페이·알리페이는 위안(元), 계좌이체는 원화로 결제돼요'},
- en:{currencyNote:'WeChat Pay and Alipay charge in yuan (元); bank transfer in won'},
- zh:{currencyNote:'微信支付和支付宝以人民币（元）付款，银行转账以韩元付款'},
- ja:{currencyNote:'WeChat Pay・Alipayは人民元（元）、銀行振込はウォンで決済されます'}}))Object.assign(text[k],v);
+ ko:{currencyNote:'위챗페이는 위안(元), 계좌이체는 원화로 결제돼요'},
+ en:{currencyNote:'WeChat Pay charges in yuan (元); bank transfer in won'},
+ zh:{currencyNote:'微信支付以人民币（元）付款，银行转账以韩元付款'},
+ ja:{currencyNote:'WeChat Payは人民元（元）、銀行振込はウォンで決済されます'}}))Object.assign(text[k],v);
 // 담당자 입금 확인 (2026-11-24): no payment gateway. 신청하기 makes the order; the screen shows the receiving account or
 // QR (only here, never in chat) with a 4-digit order number; '입금했어요' tells the staff, who confirm the deposit.
 // KakaoPay is not offered.
@@ -57,7 +57,7 @@ for(const [k,v,reasons,errors] of [
    deadline:d=>'이 신청은 '+d+'까지 입금을 기다려요',offHours:'상담 시간 밖에 입금해도 담당자가 확인해서 반영해요',safety:'이음은 이 화면의 계좌·QR 말고 다른 곳으로 입금을 안내하지 않아요',
    payer:'입금자명',payerPlaceholder:r=>'예: 홍길동'+r,paid:'입금했어요',payerNeeded:'입금자명을 적어 주세요',noticeSending:'입금 알림을 보내고 있어요',
    waitingNote:t=>t+'에 입금 알림을 보냈어요 · 담당자가 확인하면 바로 반영되고 1:1 문의로 알려 드려요',openSupport:'1:1 문의 보기',check:'반영됐는지 확인',checked:'아직 입금 확인 전이에요',
-   ackNeeded:'신청하기 전에 이용 기간·데이터·환불 규정을 확인하고 체크해 주세요',currencyNote:'위챗페이·알리페이는 위안(元), 계좌이체는 원화로 결제해요',fine:'자동 갱신 없이 필요한 기간만 결제해요'},
+   ackNeeded:'신청하기 전에 이용 기간·데이터·환불 규정을 확인하고 체크해 주세요',currencyNote:'위챗페이는 위안(元), 계좌이체는 원화로 결제해요',fine:'자동 갱신 없이 필요한 기간만 결제해요'},
   {'payment-setup':'결제 안내를 준비하고 있어요 · 1:1 문의로 알려 주세요'},
   {'method-unavailable':'지금은 이 결제 수단을 쓸 수 없어요. 다른 수단을 골라 주세요','payer-name-required':'입금자명을 적어 주세요','manual-payment-unavailable':'지금은 처리하지 못했어요. 잠시 후 다시 시도해 주세요','too-many-pending-orders':'입금을 기다리는 신청이 많아요. 기존 신청을 먼저 진행해 주세요'}],
  ['en',{intro:'Apply and you get payment instructions · your pass updates once our team confirms the deposit',restart:n=>'Starts today once the deposit is confirmed · '+n+' days on the same key',firstAfter:n=>'Your '+n+' days start once the deposit is confirmed and the key is issued',pay:v=>'Apply · '+v,
@@ -67,7 +67,7 @@ for(const [k,v,reasons,errors] of [
    deadline:d=>'This order waits for your payment until '+d,offHours:'Paid outside support hours? Our team still checks and applies it',safety:'Ieum never asks you to pay to any account or QR other than the one on this screen',
    payer:'Depositor name',payerPlaceholder:r=>'e.g. Hong Gildong'+r,paid:'I have paid',payerNeeded:'Enter the depositor name',noticeSending:'Letting our team know',
    waitingNote:t=>'You told us you paid at '+t+' · once our team confirms it, your pass updates and we reply in support',openSupport:'Open support',check:'Check if it is applied',checked:'The deposit is not confirmed yet',
-   ackNeeded:'Before applying, check the duration, data and refund rules and tick the box',currencyNote:'WeChat Pay and Alipay are paid in yuan (元); bank transfer in won',fine:'No auto-renewal · pay only for the period you need'},
+   ackNeeded:'Before applying, check the duration, data and refund rules and tick the box',currencyNote:'WeChat Pay is paid in yuan (元); bank transfer in won',fine:'No auto-renewal · pay only for the period you need'},
   {'payment-setup':'Payment instructions are being prepared · please contact us via support'},
   {'method-unavailable':'This payment method is not available now. Choose another','payer-name-required':'Enter the depositor name','manual-payment-unavailable':'We could not process this right now. Try again shortly','too-many-pending-orders':'Too many orders are awaiting payment. Continue an existing one first'}],
  ['zh',{intro:'申请后会显示付款说明 · 工作人员确认到账后反映到套餐',restart:n=>'确认到账后从今天开始计算 '+n+' 天 · 使用同一密钥重新连接',firstAfter:n=>'确认到账并发放密钥后开始计算 '+n+' 天',pay:v=>'申请 · '+v,
@@ -77,7 +77,7 @@ for(const [k,v,reasons,errors] of [
    deadline:d=>'此申请等待付款至 '+d,offHours:'在客服时间以外付款，工作人员也会确认并反映',safety:'除本页面显示的账户和二维码外，Ieum 不会引导您向其他地方付款',
    payer:'汇款人姓名',payerPlaceholder:r=>'例：洪吉童'+r,paid:'我已付款',payerNeeded:'请填写汇款人姓名',noticeSending:'正在发送付款通知',
    waitingNote:t=>'已于 '+t+' 发送付款通知 · 工作人员确认后立即反映，并通过一对一咨询通知您',openSupport:'查看一对一咨询',check:'确认是否已反映',checked:'尚未确认到账',
-   ackNeeded:'申请前请确认使用期限、流量和退款规定并勾选',currencyNote:'微信支付和支付宝以人民币（元）付款，银行转账以韩元付款',fine:'不会自动续费 · 只需为所需期限付款'},
+   ackNeeded:'申请前请确认使用期限、流量和退款规定并勾选',currencyNote:'微信支付以人民币（元）付款，银行转账以韩元付款',fine:'不会自动续费 · 只需为所需期限付款'},
   {'payment-setup':'正在准备付款说明 · 请通过一对一咨询联系我们'},
   {'method-unavailable':'目前无法使用该付款方式，请选择其他方式','payer-name-required':'请填写汇款人姓名','manual-payment-unavailable':'暂时无法处理，请稍后再试','too-many-pending-orders':'等待付款的申请过多，请先完成现有申请'}],
  ['ja',{intro:'申請するとお支払い方法が表示されます · 担当者が入金を確認すると利用権に反映されます',restart:n=>'入金が確認されると今日から'+n+'日 · 同じキーで再接続されます',firstAfter:n=>'入金確認とキー発行の完了後に'+n+'日が始まります',pay:v=>v+'で申請する',
@@ -87,7 +87,7 @@ for(const [k,v,reasons,errors] of [
    deadline:d=>'この申請は'+d+'まで入金をお待ちします',offHours:'受付時間外に入金しても担当者が確認して反映します',safety:'イウムはこの画面の口座・QR以外への入金をご案内しません',
    payer:'振込名義',payerPlaceholder:r=>'例：ホンギルドン'+r,paid:'入金しました',payerNeeded:'振込名義を入力してください',noticeSending:'入金のお知らせを送っています',
    waitingNote:t=>t+'に入金のお知らせを送りました · 担当者が確認するとすぐに反映され、1:1お問い合わせでお知らせします',openSupport:'1:1お問い合わせを見る',check:'反映されたか確認',checked:'まだ入金は確認されていません',
-   ackNeeded:'申請の前に利用期間・データ・返金規定を確認してチェックしてください',currencyNote:'WeChat Pay・Alipayは人民元（元）、銀行振込はウォンでお支払いください',fine:'自動更新なし · 必要な期間だけお支払い'},
+   ackNeeded:'申請の前に利用期間・データ・返金規定を確認してチェックしてください',currencyNote:'WeChat Payは人民元（元）、銀行振込はウォンでお支払いください',fine:'自動更新なし · 必要な期間だけお支払い'},
   {'payment-setup':'お支払い方法を準備しています · 1:1お問い合わせでご連絡ください'},
   {'method-unavailable':'現在この決済方法は使えません。別の方法を選んでください','payer-name-required':'振込名義を入力してください','manual-payment-unavailable':'現在処理できません。しばらくしてからお試しください','too-many-pending-orders':'入金待ちの申請が多すぎます。既存の申請を先に進めてください'}]
 ]){Object.assign(text[k],v);Object.assign(text[k].reasons,reasons);Object.assign(text[k].errors,errors);}
@@ -142,9 +142,9 @@ export function mountVerifiedOrder({root,language='ko',initialProduct=null,loadP
   for(const t of topup.options)optionCard(topGrid,{code:t.code,title:l.topupName(formatBytes(t.bytes)),price:priceOf(t),alt:otherOf(t),meta:topup.available&&topup.cycleEndsAt?l.topupMeta(formatSeoulDay(topup.cycleEndsAt,lang)):'',disabled:!topup.available});
   if(!topup.available)make('p',l.reasons[topup.reason]??l.errors.unavailable,'order-reason',topGroup);}
   const methodGroup=make('fieldset',undefined,'order-group',root);make('legend',l.method,undefined,methodGroup);const seg=make('div',undefined,'order-methods',methodGroup);
-  // Main customers are Koreans living in China (decided 2026-11-05): WeChat Pay and Alipay first in every language, then
-  // bank transfer (KakaoPay dropped 2026-11-24).
-  const preferred=['wechat_pay','alipay','bank_transfer'],rank=m=>{const i=preferred.indexOf(m);return i<0?99:i;};
+  // Main customers are Koreans living in China (decided 2026-11-05): WeChat Pay first in every language, then
+  // bank transfer (KakaoPay dropped 2026-11-24, Alipay 2026-12-27; their names stay in `methods` for old records only).
+  const preferred=['wechat_pay','bank_transfer'],rank=m=>{const i=preferred.indexOf(m);return i<0?99:i;};
   for(const m of [...products.methods].filter(m=>m!=='kakao_pay').sort((a,b)=>rank(a)-rank(b))){const label=make('label',undefined,'order-method',seg);label.setAttribute('data-selected',String(method===m));const input=make('input',undefined,undefined,label);input.type='radio';input.name='ieum-order-method';input.value=m;input.checked=method===m;input.disabled=busy;input.onchange=()=>{method=m;requestId=null;draw();if(discount)void applyCode(discount.code);};make('span',l.methods[m]??m,undefined,label);}
   make('p',l.currencyNote,'order-currency-note',methodGroup);
   if(quoteDiscount&&selected()?.kind==='plan'&&plan.available){const g=make('fieldset',undefined,'order-group order-discount',root);make('legend',l.discount,undefined,g);const row=make('div',undefined,'order-discount-row',g);
@@ -203,7 +203,7 @@ export function mountVerifiedOrder({root,language='ko',initialProduct=null,loadP
   make('p',l.fine,'order-fine',root);
  }
  async function reload(){if(stopped)return;const current=++seq;try{const result=await loadProducts();if(stopped||current!==seq)return;if(!validProducts(result))throw Error('invalid-products');products=result;loadFailed=false;
-   if(!method||!products.methods.includes(method))method=['wechat_pay','alipay','bank_transfer'].find(m=>products.methods.includes(m))??null;
+   if(!method||!products.methods.includes(method))method=['wechat_pay','bank_transfer'].find(m=>products.methods.includes(m))??null;
    if(choice&&!selected())choice=null;const sel=selected();if(sel&&(sel.kind==='plan'?!products.plan.available:!products.topup.available))choice=null;
    if(!choice)choice=products.plan.available?(products.plan.options.find(p=>p.code===initialProduct)??products.plan.options[0])?.code??null:products.topup.available?products.topup.options[0]?.code??null:null;
    // The order on screen follows the server: once a staff member confirms it (or it is no longer accepted) it is gone.
